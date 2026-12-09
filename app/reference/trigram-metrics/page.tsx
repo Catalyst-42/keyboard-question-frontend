@@ -96,28 +96,6 @@ export default function Page() {
             </Card>
           </section>
 
-          {/* Onehand */}
-          <section className="space-y-4">
-            <MarkdownRenderer>
-              {ONEHAND}
-            </MarkdownRenderer>
-
-            <Card>
-              <CardContent>
-                <div className="relative w-full aspect-23/9">
-                  <Image
-                    src={media('trigrams/onehand.png')}
-                    alt="Пример одноручной триграммы"
-                    fill
-                    className="object-contain"
-                    priority
-                    sizes="(max-width: 2048px) 100vw, 66vw"
-                  />
-                </div>
-              </CardContent>
-            </Card>
-          </section>
-
           {/* Alternate */}
           <section className="space-y-4">
             <MarkdownRenderer>
