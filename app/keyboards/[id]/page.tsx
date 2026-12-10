@@ -7,7 +7,7 @@ import DownloadButton from '@/components/ui/download-button';
 import { MarkdownRenderer } from '@/components/ui/markdown-renderer';
 import { H1 } from '@/components/ui/typography';
 import { keyboardService } from '@/lib/keyboard-service';
-import { AlertCircle, FileText, Monitor, Rows3, SquareDot } from 'lucide-react';
+import { AlertCircle, FileText, Loader2, Monitor, Rows3, SquareDot } from 'lucide-react';
 import Image from 'next/image';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -44,13 +44,36 @@ export default function KeyboardDetailPage() {
     }
   }, [keyboardId]);
 
-  if (error || !keyboard) {
+  if (error) {
     return (
       <div className="container py-8">
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            {error || 'Клавиатура не найдена'}
+            {error}
+          </AlertDescription>
+        </Alert>
+      </div>
+    );
+  }
+
+  if (loading) {
+    return (
+      <div className="container py-8">
+        <div className="flex justify-center py-8">
+          <Loader2 className="h-8 w-8 animate-spin" />
+        </div>
+      </div>
+    );
+  }
+
+  if (!keyboard) {
+    return (
+      <div className="container py-8">
+        <Alert variant="destructive">
+          <AlertCircle className="h-4 w-4" />
+          <AlertDescription>
+            Клавиатура не найдена
           </AlertDescription>
         </Alert>
       </div>

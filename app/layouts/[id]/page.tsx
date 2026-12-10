@@ -30,7 +30,8 @@ import {
   FileText,
   Flame,
   ImageIcon,
-  Layers2
+  Layers2,
+  Loader2
 } from 'lucide-react';
 import { useParams } from 'next/navigation';
 import { useEffect, useState } from 'react';
@@ -194,17 +195,36 @@ export default function LayoutDetailPage() {
   const leftHandUsagePercent = totalUsage > 0 ? (leftHandUsage / totalUsage) : 0;
   const rightHandUsagePercent = totalUsage > 0 ? (rightHandUsage / totalUsage) : 0;
 
-  if (loading) {
-    return <div className="container py-8"></div>;
-  }
-
-  if (error || !layout) {
+  if (error) {
     return (
       <div className="container py-8">
         <Alert variant="destructive">
           <AlertCircle className="h-4 w-4" />
           <AlertDescription>
-            {error || 'Раскладка не найдена'}
+            {error}
+          </AlertDescription>
+        </Alert>
+      </div>
+    );
+  }
+
+  if (loading) {
+    return (
+      <div className="container py-8">
+        <div className="flex justify-center py-8">
+          <Loader2 className="h-8 w-8 animate-spin" />
+        </div>
+      </div>
+    );
+  }
+
+  if (!layout) {
+    return (
+      <div className="container py-8">
+        <Alert variant="destructive">
+          <AlertCircle className="h-4 w-4" />
+          <AlertDescription>
+            Раскладка не найдена
           </AlertDescription>
         </Alert>
       </div>
